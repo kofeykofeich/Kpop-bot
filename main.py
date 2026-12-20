@@ -10,7 +10,7 @@ from aiogram.filters import Command
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 
 TOKEN = "8469115186:AAHwZZnZpxHPdmC_81f9SQlOcfX4r8jsqhY"
-SHEET_URL = "https://google.com" + "1BzUdQ7Z_mNxWvLB_zmA57XqgrcfxLbYxpiAQSDmfJ1s" + "/export?format=csv"
+SHEET_URL = "https://docs." + "google.com" + "/spreadsheets/d/" + "1BzUdQ7Z_mNxWvLB_zmA57XqgrcfxLbYxpiAQSDmfJ1s" + "/export?format=csv"
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
