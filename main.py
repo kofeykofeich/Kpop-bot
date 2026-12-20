@@ -64,7 +64,7 @@ def find_dance_practices(user_id):
     for group_name, channel_id in groups:
         rss_url = "https://youtube.com" + "/feeds/videos.xml?channel_id=" + channel_id
         try:
-            response = requests.get(rss_url, timeout=10)
+            response = requests.get(rss_url, timeout=3)
             if response.status_code != 200:
                 continue
                 
@@ -111,20 +111,23 @@ async def show_groups(message: types.Message):
 async def check_videos(message: types.Message):
     await message.answer("Заглядываю в таблицу и сканирую YouTube-каналы... 🔍⏳")
     
-    results = find_dance_practices(message.from_user.id)
-    
-    if not results:
-        await message.answer("Новых дэнс-практик пока не найдено! 🤷‍♀️")
-    else:
-        for group_name, title, link in results:
-            await message.answer(
-                f"🔥 <b>Новая дэнс-практика!</b>\n"
-                f"Группа: <b>{group_name}</b>\n"
-                f"Видео: {title}\n\n"
-                f"Смотреть: {link}",
-                parse_mode="HTML"
-            )
-            await asyncio.sleep(0.5)
+    try:
+        results = await asyncio.to_thread(find_dance_practices, message.from_user.id)
+        
+        if not results:
+            await message.answer("Новых дэнс-практик пока не найдено! 🤷‍♀️")
+        else:
+            for group_name, title, link in results:
+                await message.answer(
+                    f"🔥 <b>Новая дэнс-практика!</b>\n"
+                    f"Группа: <b>{group_name}</b>\n"
+                    f"Видео: {title}\n\n"
+                    f"Смотреть: {link}",
+                    parse_mode="HTML"
+                )
+                await asyncio.sleep(0.5)
+    except Exception as e:
+        await message.answer(f"Произошла ошибка при проверке: {e}")
 
 async def handle_ping(request):
     return web.Response(text="Bot is alive!")
